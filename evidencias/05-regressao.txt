@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: saldo inicial
+ok 1 - saldo inicial
+  ---
+  duration_ms: 1.995506
+  type: 'test'
+  ...
+# Subtest: cadastrar receita e despesa
+ok 2 - cadastrar receita e despesa
+  ---
+  duration_ms: 1.780861
+  type: 'test'
+  ...
+# Subtest: valor zero e negativo
+ok 3 - valor zero e negativo
+  ---
+  duration_ms: 0.184258
+  type: 'test'
+  ...
+# Subtest: descrição vazia
+ok 4 - descrição vazia
+  ---
+  duration_ms: 0.089726
+  type: 'test'
+  ...
+# Subtest: valor com vírgula
+ok 5 - valor com vírgula
+  ---
+  duration_ms: 0.224269
+  type: 'test'
+  ...
+# Subtest: valor malformado
+ok 6 - valor malformado
+  ---
+  duration_ms: 0.085029
+  type: 'test'
+  ...
+# Subtest: data inválida
+ok 7 - data inválida
+  ---
+  duration_ms: 1.22415
+  type: 'test'
+  ...
+# Subtest: excluir despesa recalcula saldo
+ok 8 - excluir despesa recalcula saldo
+  ---
+  duration_ms: 0.144349
+  type: 'test'
+  ...
+# Subtest: saldo negativo
+ok 9 - saldo negativo
+  ---
+  duration_ms: 0.567558
+  type: 'test'
+  ...
+# Subtest: cadastro inválido não altera lista
+ok 10 - cadastro inválido não altera lista
+  ---
+  duration_ms: 0.513927
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.219687

@@ -1,0 +1,15 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { resumir, validar, adicionar, excluir } = require('../src/financeiro.js');
+const receita = { descricao: 'Salário', valor: '2000', tipo: 'Receita', categoria: 'Outros', data: '2026-11-24' };
+const despesa = { ...receita, descricao: 'Mercado', valor: '350', tipo: 'Despesa', categoria: 'Alimentação' };
+test('saldo inicial', () => assert.deepEqual(resumir([]), { receitas: 0, despesas: 0, saldo: 0 }));
+test('cadastrar receita e despesa', () => { const lista = adicionar(adicionar([], receita, '1'), despesa, '2'); assert.deepEqual(resumir(lista), { receitas: 200000, despesas: 35000, saldo: 165000 }); });
+test('valor zero e negativo', () => { assert.ok(validar({...receita, valor:'0'})); assert.ok(validar({...receita, valor:'-10'})); });
+test('descrição vazia', () => assert.ok(validar({...receita, descricao:'  '})));
+test('valor com vírgula', () => assert.equal(adicionar([], {...receita, valor:'10,25'}, '1')[0].centavos, 1025));
+test('valor malformado', () => assert.ok(validar({...receita, valor:'10abc'})));
+test('data inválida', () => assert.ok(validar({...receita, data:'2026-02-30'})));
+test('excluir despesa recalcula saldo', () => { const lista = adicionar(adicionar([], receita,'1'), despesa,'2'); assert.equal(resumir(excluir(lista,'2')).saldo, 200000); });
+test('saldo negativo', () => assert.equal(resumir(adicionar([], despesa,'1')).saldo, -35000));
+test('cadastro inválido não altera lista', () => assert.throws(() => adicionar([], {...receita, valor:'0'}, '1')));
